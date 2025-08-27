@@ -1,0 +1,246 @@
+
+
+*{
+  box-sizing: border-box;
+}
+
+body{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* background: radial-gradient(circle, blue, indigo); */
+  padding:0 20px;
+}
+
+h1,h2{
+  color: rgb(133, 30, 206);
+  text-align: center;
+}
+
+#meal-tracker{
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.responsive-table{
+  width: 100%;
+  min-width: 1200px;
+  border-collapse: collapse;
+  background-color: rgb(245, 239, 239);
+  padding: 10px;
+  margin-top: 20px;
+}
+
+.responsive-table th,
+.responsive-table td{
+  border: 1px solid #ccc6c6;
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 80px;
+  /* white-space: nowrap; */
+}
+
+.thead{
+  color: blue;
+  background-color: #29B517;
+}
+
+.person-name{
+  background-color: #b51743;
+  color: white;
+  font-weight: bold;
+}
+
+.active{
+  color: red;
+  font-weight: bold;
+  font-size: larger;
+  background-color: yellow;
+  text-align: center;
+  border: 1px solid gray;
+  padding: 4px;
+}
+.active:focus{
+  outline: none;
+  
+}
+
+.btns{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  gap: 20px;
+}
+
+.btn{
+  
+  padding: 8px 12px;
+  color: indigo;
+  cursor: pointer;
+  font-weight: bold;
+  border: 1px solid gray;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover{
+  background-color: indigo;
+  color: white;
+}
+/* show meal */
+#show-meal{
+  margin-top: 40px;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+#total-meal{
+  flex: 1;
+}
+#daily-meal{
+  flex: 1;
+}
+
+#daily-meal{
+  display: flex;
+  flex-direction: column;
+  /* justify-content: space-between; */
+  align-items: flex-end;
+  
+}
+
+/* everyone's total meal*/
+
+.person-total-meal,
+.person-daily-meal{
+  color: #302f2f;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 10px;
+}
+
+.meal-number{
+  color: #2191c9;
+}
+
+.total-meal-number{
+  background-color: red;
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+
+/* dialog box */
+
+.dialog-overlay{
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.5);
+  top: 0;
+  left: 0;
+  z-index: 999;
+}
+
+.dialog-overlay.show{
+  display: flex;
+}
+
+.dialog-content{
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 2px 4px 20px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0.1;
+    transform: translateY(-50px);
+  } to {
+    opacity: 1;
+    transform: translateY(0);
+  } 
+}
+
+.dialog-content h3{
+  font-size: 1.5rem;
+}
+
+.date-form{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.date-form label{
+  font-size: large;
+  color: #2191c9;
+  font-weight: 700;
+}
+
+.date-input{
+  padding: 6px;
+  border: 2px solid gray;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.date-input:focus{
+  outline: none;
+  border-color: #29B517;
+}
+
+.date-input:invalid{
+  border-color: #b51743;
+}
+
+.form-buttons{
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#submitDialogBtn, 
+#cancelDialogBtn{
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background-color: #4daad8;
+}
+
+#cancelDialogBtn{
+  background-color: #797676;
+}
+#submitDialogBtn:hover{
+  background-color: #0f95d8;
+}
+#cancelDialogBtn:hover{
+  background-color: #4b4a4a;
+}
+
+@media (max-width:678px) {
+  .btns{
+    flex-direction: column;
+  }
+  #show-meal{
+    flex-direction: column;
+    text-align: center;
+  }
+  #daily-meal{
+    align-items: center;
+  }
+}
